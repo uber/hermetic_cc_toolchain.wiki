@@ -19,7 +19,7 @@ Note that it is a good tone to cut a new release when Zig SDK is upgraded in baz
 If Zig SDK has not been updated in a while (we try to update it at least every 2 months or so), here is how to do it:
 
 1. Pick last night's Zig version from [ziglang.org/download](https://ziglang.org/download). E.g. `V=0.11.0-dev.1796+c9e02d3e6`.
-2. Test your project with a new SDK. If you work at Uber, that means rebuild Go Monorepo with the new Zig SDK (of course, including the magic value in `rules/go/test.bzl`).
+2. Test your project with a new SDK. If you work at Uber, that means testing the entirety of Go Monorepo (of course, including the magic value in `rules/go/test.bzl`).
 
 Now that you have done your due diligence to make sure it does not regress, keep going:
 
