@@ -21,7 +21,7 @@ If Zig SDK has not been updated in a while (we try to update it at least every 2
 1. Pick last night's Zig version from [ziglang.org/download](https://ziglang.org/download). E.g. `V=0.11.0-dev.1796+c9e02d3e6`.
 2. Edit `_VERSION`, `_HOST_PLATFORM_SHA256` in [`toolchain/defs.bzl`](https://github.com/uber/bazel-zig-cc/blob/v1.0.1/toolchain/defs.bzl#L27-L35).
 3. Run all the tests (or push to a branch, so CI can do it for you).
-4. Test your project with the new SDK. If you work at Uber, that means testing the entirety of Go Monorepo (of course, including the magic value in `rules/go/test.bzl`).
+4. Test your project with the new SDK. If you work at Uber, that means testing the entirety of Go Monorepo by bumping `rules/go/test.bzl`.
 
 Now that you have done your due diligence to make sure it does not regress, keep going:
 
