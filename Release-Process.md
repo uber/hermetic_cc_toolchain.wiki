@@ -58,5 +58,8 @@ This will upload the tag to github, but not yet create the release.
 1. Open https://github.com/uber/bazel-zig-cc/releases/new
 2. Select the tag you have just pushed.
 3. Populate the release title and notes, upload the release archive `bazel-zig-cc-v<version>.tar.gz` that was created in step 2.
+
+Note that, especially for major releases, you *must* explain what the backwards-incompatible changes are. Please be good to the user. Please make them the upgrade of bazel-zig-cc the morning's nuisance rather than something they spend a full day on due to our lack of diligence when populating the release notes.
+
 4. Create a mirror request to mirror the new release archive to Bazel mirror at https://github.com/bazelbuild/bazel/issues/new/choose.
 5. TBD: whether to update README or leave it as-is is up to whoever does the first release to github. @motiejus is in favor.
