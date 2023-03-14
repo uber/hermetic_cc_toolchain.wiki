@@ -19,9 +19,13 @@ Note that it is a good tone to cut a new release when Zig SDK is upgraded in baz
 If Zig SDK has not been updated in a while (we try to update it at least every 2 months or so), here is how to do it:
 
 1. Pick last night's Zig version from [ziglang.org/download](https://ziglang.org/download). E.g. `V=0.11.0-dev.1796+c9e02d3e6`.
-2. Edit `_VERSION`, `_HOST_PLATFORM_SHA256` in [`toolchain/defs.bzl`](https://github.com/uber/bazel-zig-cc/blob/v1.0.1/toolchain/defs.bzl#L27-L35).
-3. Run all the tests (or push to a branch, so CI can do it for you).
-4. Create a [mirror request](https://github.com/bazelbuild/bazel/issues/new/choose). Previous example: [bazelbuild/bazel#17635](https://github.com/bazelbuild/bazel/issues/17635). I've been using this to get the relevant links:
+2. Test your project with a new SDK. If you work at Uber, that means rebuild Go Monorepo with the new Zig SDK (of course, including the magic value in `rules/go/test.bzl`).
+
+Now that you have done your due diligence to make sure it does not regress, keep going:
+
+3. Edit `_VERSION`, `_HOST_PLATFORM_SHA256` in [`toolchain/defs.bzl`](https://github.com/uber/bazel-zig-cc/blob/v1.0.1/toolchain/defs.bzl#L27-L35).
+4. Run all the tests (or push to a branch, so CI can do it for you).
+5. Create a [mirror request](https://github.com/bazelbuild/bazel/issues/new/choose). Previous example: [bazelbuild/bazel#17635](https://github.com/bazelbuild/bazel/issues/17635). I've been using this to get the relevant links:
 
 ```
 V=0.11.0-dev.1796+c9e02d3e6
@@ -31,7 +35,7 @@ for x in linux,tar.xz macos,tar.xz windows,zip ; do
   done;
 done
 ```
-5. Once the mirroring is complete, proceed with cutting the release below.
+6. Once the mirroring is complete, proceed with cutting the release below.
 
 
 ## 2. Run the releaser tool
