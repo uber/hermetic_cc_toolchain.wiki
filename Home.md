@@ -1,1 +1,1 @@
-TBD Table of Contents.
+- [Release Process](https://github.com/uber/bazel-zig-cc/wiki/Release-Process)
