@@ -29,7 +29,7 @@ If Zig SDK has not been updated in a while (we try to update it at least every 2
 ## 2. Run the releaser tool
 
 ```
-bazel run //tools/releaser -tag v<version>
+bazel run //tools/releaser -- -tag v<version>
 ```
 
 Releaser will:
