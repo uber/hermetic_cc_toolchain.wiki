@@ -18,7 +18,7 @@ Note that it is a good tone to cut a new release when Zig SDK is upgraded in baz
 
 If Zig SDK has not been updated in a while (we try to update it at least every 2 months or so), here is how to do it:
 
-1. Pick the last version from @marler8997's [unofficial releases](https://github.com/marler8997/zig-unofficial-releases). E.g. `V=0.11.0-dev.1796+c9e02d3e6`. We are using Jonathan's releases, because he publishes them to mirror.bazel.build when cutting the "release".
+1. Pick the last version from @marler8997's [unofficial releases](https://github.com/marler8997/zig-unofficial-releases). E.g. `V=0.11.0-dev.1796+c9e02d3e6`. We are using Jonathan's releases, because he publishes them to mirror.bazel.build when cutting the "release" and we do not need to do that work. If you need a later version than Jonathan has published, wait (preferable) or request the Bazel mirror yourself (not preferable, exercise to the reader).
 2. Edit `_VERSION`, `_HOST_PLATFORM_SHA256` in [`toolchain/defs.bzl`](https://github.com/uber/bazel-zig-cc/blob/v1.0.1/toolchain/defs.bzl#L27-L35).
 3. Run all the tests (or push to a branch, so CI can do it for you).
 4. Test your project with the new SDK. If you work at Uber, test the world with the new SDK.
