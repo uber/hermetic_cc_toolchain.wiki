@@ -54,8 +54,8 @@ This will upload the tag to github, but not yet create the release.
 5. Create a branch out of the newly-created tag to a remote branch from which you can create a pull request:
 
     ```
-    git checkout -b release-v$VSN v$VSN
-    git push origin release-v$VSN
+    git checkout -b release-v<version> v<version>
+    git push origin release-v<version>
     ```
 6. Create a pull request from that branch.
 7. When merging, you **must include the merge commit**. If you squash or rebase instead, the tag will be pointing to the wrong SHA in the branch (or conversely, the SHA in the branch will be a duplicate commit with the tag). This is too easy to screw up, but possible to do right.
