@@ -49,6 +49,14 @@ This will upload the tag to github, but not yet create the release.
 
 1. Open https://github.com/uber/hermetic_cc_toolchain/releases/new
 2. Select the tag you have just pushed.
-3. Populate the release title and notes, upload the release archive `hermetic_cc_toolchain-v<version>.tar.gz` that was created in step 2. Note that, especially for major releases, you *must* explain what the backwards-incompatible changes are. Please be good to the user. Please make them the upgrade of hermetic_Cc_toolchain the morning's nuisance rather than something they spend a full day on due to our lack of our diligence when populating the release notes.
+3. Populate the release title and notes, upload the release archive `hermetic_cc_toolchain-v<version>.tar.gz` that was created in step 2. Note that, especially for major releases, you *must* explain what the backwards-incompatible changes are. *Mark a pre-release* version.
 4. Create a mirror request to mirror the new release archive to Bazel mirror at https://github.com/bazelbuild/bazel/issues/new/choose.
-5. TBD: whether to update README or leave it as-is is up to whoever does the first release to github. @motiejus is in favor.
+5. Create a branch out of the newly-created tag to a remote branch from which you can create a pull request:
+
+    ```
+    git checkout -b release-v$VSN v$VSN
+    git push origin release-v$VSN
+    ```
+6. Create a pull request from that branch.
+7. When merging, you **must include the merge commit**. If you squash or rebase instead, the tag will be pointing to the wrong SHA in the branch (or conversely, the SHA in the branch will be a duplicate commit with the tag). This is too easy to screw up, but possible to do right.
+8. After the mirror request has been fulfilled and the PR from (7) merged, change the release created in (3): unmark pre-release and mark "set as latest release".
