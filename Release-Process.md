@@ -35,15 +35,17 @@ bazel run //tools/releaser -- -tag v<version>
 Releaser will:
 
 1. Create an archive `hermetic_cc_toolchain-v<version>.tar.gz` in the top level of the repository.
-2. Suggest a "release boilerplate". Save the output of the command somewhere.
+1. Update the version in MODULE.bazel, README.md and examples
+1. If there is no tag named `v<version>`, commit the change and tag the commit
+1. Suggest a "release boilerplate". Save the output of the command somewhere.
 
 ## 3. Push the tag
 
 ```
-git push origin v<version>
+git push upstream v<version>
 ```
 
-This will upload the tag to github, but not yet create the release.
+This assumes that `upstream` points to the main repo under github.com/uber. We need to push the tag there because we will create a release out of the main repo.
 
 ## 4. Create a new release in github
 
