@@ -75,9 +75,10 @@ After the release is published, a pull request will be created from your BCR for
 # Fixing existing release
 If there are issues in the CI of either BCR or hermetic_cc_toolchain during the release process, you need to fix the issue, possibly open a pull request for the fix and restart the release process. But since you are fixing existing release instead of creating a new one, there are a few changes to the process above:
 
-1. you need to delete the tag created previously, so the releaser will tag the version on the latest HEAD
-1. you need to upload the release archive `hermetic_cc_toolchain-v<version>.tar.gz` to the existing release instead of creating a new one
-1. you need to manually create a pull request to BCR, because Publish to BCR will not create another one with the new archive.
+1. because the releaser created a commit on top of local main branch, you need to delete that commit by running `git reset --hard upstream/main`
+1. delete the tag created previously, so the releaser will tag the version on the latest HEAD: `git tag -d v<version>`
+1. upload the release archive `hermetic_cc_toolchain-v<version>.tar.gz` to the existing release instead of creating a new one
+1. manually create a pull request to BCR, because Publish to BCR will not create another one with the new archive.
 
 
 
