@@ -1,12 +1,12 @@
 # Major, minor or patch releases?
 
-bazel-zig-cc being post-v1 means that _it is used at large-scale in production_, but not a specific backwards-compatibility promise.
+hermetic_cc_toolchain being post-v1 means that _it is used at large-scale in production_, but not a specific backwards-compatibility promise.
 
 The release criteria is as follows:
 
 * **Major** releases are for any backwards-incompatible changes.
 * **Minor** releases are for new features (workarounds for upstream count as features, not bug fixes).
-* **Patch** releases are for bug fixes in bazel-zig-cc and upgrades of Zig SDK.
+* **Patch** releases are for bug fixes in hermetic_cc_toolchain and upgrades of Zig SDK.
 
 We do not promise to keep backwards compatibility, but we will warn about it by cutting a new major version. We do not intend to maintain past major versions unless there are exceptional circumstances.
 
