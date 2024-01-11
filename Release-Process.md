@@ -54,7 +54,7 @@ Before you start, make sure you have forked [Bazel Central Registry](https://git
 2. Select the tag you have just pushed.
 3. Populate the release title and notes, upload the release archive `hermetic_cc_toolchain-v<version>.tar.gz` that was created in step 2. Note that, especially for major releases, you *must* explain what the backwards-incompatible changes are. *Mark a pre-release* version.
 
-After the release is published, a pull request will be created from your BCR fork. If there is any issues in the CI, follow the process of fixing existing release below.
+After the release is published, a pull request will be created from your BCR fork. If there is any issues in the CI, follow the process of fixing existing release below. If CI finishes successfully, it will be merged by "BCR maintainers".
 
 ## 5. Create a pull request
 1. Create a branch out of the newly-created tag to a remote branch from which you can create a pull request:
