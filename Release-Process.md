@@ -29,7 +29,7 @@ jq -r '.master | [.["aarch64-linux", "x86_64-linux", "aarch64-macos", "x86_64-ma
 ```
 
 ```shell
-jq '.master | {
+jq --indent 4 '.master | {
     "linux-aarch64": .["aarch64-linux"].shasum,
     "linux-x86_64": .["x86_64-linux"].shasum,
     "macos-aarch64": .["aarch64-macos"].shasum,
