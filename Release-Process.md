@@ -18,10 +18,27 @@ Note that it is a good tone to cut a new release when Zig SDK is upgraded in her
 
 If Zig SDK has not been updated in a while (we try to update it at least every 2 months or so), here is how to do it:
 
-1. Pick the last version from @marler8997's [unofficial releases](https://github.com/marler8997/zig-unofficial-releases). E.g. `V=0.11.0-dev.1796+c9e02d3e6`. We are using Jonathan's releases, because he publishes them to mirror.bazel.build when cutting the "release" and we do not need to do that work. If you need a later version than Jonathan has published, wait (preferable) or request the Bazel mirror yourself (not preferable, exercise to the reader).
-2. Edit `_VERSION`, `_HOST_PLATFORM_SHA256` in [`toolchain/defs.bzl`](https://github.com/uber/hermetic_cc_toolchain/blob/v1.0.1/toolchain/defs.bzl#L27-L35).
-3. Run all the tests (or push to a branch, so CI can do it for you).
-4. Test your project with the new SDK. If you work at Uber, test the world with the new SDK.
+1. Run this and save the output:
+
+```shell
+curl -s https://ziglang.org/download/index.json | jq -r '.master | [.["aarch64-linux", "x86_64-linux", "aarch64-macos", "x86_64-macos", "aarch64-windows", "x86_64-windows"]] | .[].tarball'
+```
+
+```shell
+curl -s https://ziglang.org/download/index.json | jq '.master | {
+    "linux-aarch64": .["aarch64-linux"].shasum,
+    "linux-x86_64": .["x86_64-linux"].shasum,
+    "macos-aarch64": .["aarch64-macos"].shasum,
+    "macos-x86_64": .["x86_64-macos"].shasum,
+    "windows-aarch64": .["aarch64-windows"].shasum,
+    "windows-x86_64": .["x86_64-windows"].shasum
+}'
+```
+
+2. Create a [mirror request](https://github.com/bazelbuild/bazel/issues/new/choose) to bazelbuild to mirror Zig SDK. This is necessary, because nightlies from ziglang.org/download expire in about 3 months. Use output from the previous step to fill the request.
+3. Edit `VERSION`, `HOST_PLATFORM_SHA256` in [`toolchain/private/zig_sdk.bzl`](https://github.com/uber/hermetic_cc_toolchain/blob/v3.0.0/toolchain/private/zig_sdk.bzl). Use output from the previous step.
+4. Run all the tests (or push to a branch, so CI can do it for you).
+5. Test your project with the new SDK. If you work at Uber, test the world with the new SDK.
 6. Once mirroring is complete, submit the PR to change the version and the hashes in `hermetic_cc_toolchain`. Note the test you have done in the PR.
 7. Proceed with cutting the release below.
 
