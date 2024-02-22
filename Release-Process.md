@@ -21,7 +21,7 @@ If Zig SDK has not been updated in a while (we try to update it at least every 2
 1. Run this and save the output:
 
 ```shell
-$ wget https://ziglang.org/download/index.json
+wget https://ziglang.org/download/index.json
 ```
 
 ```shell
