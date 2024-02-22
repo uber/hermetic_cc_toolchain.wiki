@@ -21,18 +21,16 @@ If Zig SDK has not been updated in a while (we try to update it at least every 2
 1. Run this and save the output:
 
 ```shell
-curl -s https://ziglang.org/download/index.json | jq -r '.master | [.["aarch64-linux", "x86_64-linux", "aarch64-macos", "x86_64-macos", "aarch64-windows", "x86_64-windows"]] | .[].tarball'
-```
-
-```shell
-curl -s https://ziglang.org/download/index.json | jq '.master | {
+$ wget https://ziglang.org/download/index.json
+$ jq -r '.master | [.["aarch64-linux", "x86_64-linux", "aarch64-macos", "x86_64-macos", "aarch64-windows", "x86_64-windows"]] | .[].tarball' index.json
+$ jq '.master | {
     "linux-aarch64": .["aarch64-linux"].shasum,
     "linux-x86_64": .["x86_64-linux"].shasum,
     "macos-aarch64": .["aarch64-macos"].shasum,
     "macos-x86_64": .["x86_64-macos"].shasum,
     "windows-aarch64": .["aarch64-windows"].shasum,
     "windows-x86_64": .["x86_64-windows"].shasum
-}'
+}' index.json
 ```
 
 2. Create a [mirror request](https://github.com/bazelbuild/bazel/issues/new/choose) to bazelbuild to mirror Zig SDK. This is necessary, because nightlies from ziglang.org/download expire in about 3 months. Use output from the previous step to fill the request.
