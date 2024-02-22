@@ -22,8 +22,14 @@ If Zig SDK has not been updated in a while (we try to update it at least every 2
 
 ```shell
 $ wget https://ziglang.org/download/index.json
-$ jq -r '.master | [.["aarch64-linux", "x86_64-linux", "aarch64-macos", "x86_64-macos", "aarch64-windows", "x86_64-windows"]] | .[].tarball' index.json
-$ jq '.master | {
+```
+
+```shell
+jq -r '.master | [.["aarch64-linux", "x86_64-linux", "aarch64-macos", "x86_64-macos", "aarch64-windows", "x86_64-windows"]] | .[].tarball' index.json
+```
+
+```shell
+jq '.master | {
     "linux-aarch64": .["aarch64-linux"].shasum,
     "linux-x86_64": .["x86_64-linux"].shasum,
     "macos-aarch64": .["aarch64-macos"].shasum,
