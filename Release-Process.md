@@ -86,7 +86,7 @@ After the release is published, a pull request will be created from your BCR for
     ```
 1. Create a pull request from that branch.
 1. If there are issues in CI, follow the process of fixing existing release below.
-1. When merging, you **must include the merge commit**. If you squash or rebase instead, the tag will be pointing to the wrong SHA in the branch (or conversely, the SHA in the branch will be a duplicate commit with the tag). This is too easy to screw up, but possible to do right.
+1. After CI passes, push directly from your local main to upstream main. Do not merge the PR by squashing, or the tag will be pointing to the wrong SHA in the branch. This is too easy to screw up, but possible to do right.
 
 ## 6. Mirror the release archive
 
